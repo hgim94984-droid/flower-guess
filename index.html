@@ -378,11 +378,17 @@ function buildTiles(){
   order = centerFirst(N);
   opened = 0;
 }
+var newFirstDone = false;
 function nextFlower(){
   if (!FLOWERS.length) return null;
   if (deckPos >= deck.length){
     var last = cur ? FLOWERS.indexOf(cur) : -1;
     deck = shuffled(FLOWERS.length); deckPos = 0;
+    /* 첫 바퀴는 신규 꽃(flowers.js 의 NEW_FLOWERS)을 앞으로 모은다 */
+    if (!newFirstDone){ newFirstDone = true;
+      var NEWS = window.NEW_FLOWERS || [];
+      var isNew = function(i){ return NEWS.indexOf(FLOWERS[i].f) >= 0; };
+      deck = deck.filter(isNew).concat(deck.filter(function(i){ return !isNew(i); })); }
     /* 새 바퀴의 첫 문제가 방금 낸 꽃과 같지 않게 한다 */
     if (deck.length > 1 && deck[0] === last){ var t = deck[0]; deck[0] = deck[1]; deck[1] = t; }
   }
